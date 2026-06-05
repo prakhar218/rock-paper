@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        comScore=0
+        humanScore=0
+        function playGame(){
+            function gethumanChoice(){
+                humanChoice=prompt("choose between rock,paper or Scissors").toLowerCase();
+            }
+            function getComputerChoice(){
+                mul=Math.random()
+                comChoice=""
+                if (mul<0.3){
+                    comChoice='rock'
+                } else if (mul>0.3 && mul<0.6){
+                    comChoice='paper'
+                } else{
+                    comChoice='scissors'
+                }
+            }
+            function playRound(humanChoice,comChoice){
+                if (humanChoice =='rock'){
+                    if (comChoice=='rock'){
+                        console.log('this game is a draw')
+                    }else if (comChoice=='paper'){
+                        console.log('you lose the game')
+                        comScore +=1
+                    } else{
+                        console.log('you win')
+                        humanScore +=1
+                    }
+                } else if (humanChoice=='paper'){
+                    if (comChoice=='rock'){
+                        console.log('you win')
+                        humanScore +=1
+                    }else if (comChoice=='paper'){
+                        console.log('this game is a draw')
+                    }else{
+                        console.log('you lose')
+                        comScore +=1
+                    }
+                } else{
+                    if (comChoice=='rock'){
+                        console.log('you lose')
+                        comScore +=1
+                    }else if (comChoice=='paper'){
+                        console.log('you win')
+                        humanScore +=1
+                    }else{
+                        console.log('its a draw')
+                    }
+
+                }
+            }
+            gethumanChoice()
+            console.log(humanChoice)
+            getComputerChoice()
+            console.log(comChoice)
+            playRound(humanChoice,comChoice)
+        }
+        playGame()
+        playGame()
+        playGame()
+        playGame()
+        playGame()
+        console.log(`you have won ${humanScore} rounds out of 5`)
+
+    </script>
+    
+</body>
+</html>
